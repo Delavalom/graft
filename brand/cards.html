@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graft cards</title>
+<!-- Graft brand kit in the Labs style. Every number here is listed with its source in NUMBERS.md.
+     Open this file to see all cards; render.sh opens it with ?card=<id> to shoot one card at a time. -->
+<link rel="stylesheet" href="labs.css">
+<style>
+  body { background: #0e0d0e; padding: 40px; display: flex; flex-direction: column; gap: 32px; align-items: flex-start; }
+  body.solo { background: transparent; padding: 0; gap: 0; }
+  body.solo .card:not(.on) { display: none; }
+  .card { flex: none; }
+
+  /* ---- banner 1280x640 (README + GitHub social preview) ---- */
+  #banner { width: 1280px; height: 640px; }
+  #banner .in { position: absolute; left: 96px; top: 92px; }
+  #banner h1 { font-size: 176px; }
+  #banner h2 { font-size: 46px; margin-top: 26px; }
+  #banner h2 em { font-style: normal; color: var(--paper); }
+  #banner .d { font-size: 27px; margin-top: 22px; }
+  #banner .cta { position: absolute; left: 96px; bottom: 76px; display: flex; align-items: center; gap: 26px; }
+  #banner .pill { height: 58px; padding: 0 30px; font-size: 22px; }
+  #banner .cta .sub { font-size: 21px; }
+  #banner .tcard { position: absolute; right: 120px; top: 120px; width: 320px; height: 400px; }
+  #banner .tcard .lbl { position: absolute; left: 26px; top: 26px; font-size: 14px; color: var(--paper); }
+  #banner .tcard .num { position: absolute; left: 22px; top: 44px; font-size: 250px; }
+  #banner .tcard .rule { position: absolute; left: 26px; right: 64px; top: 292px; }
+  #banner .tcard .names { position: absolute; left: 26px; right: 60px; top: 308px; font-size: 18px; line-height: 1.45; color: var(--lav-sub); }
+  #banner .spine { right: 0; width: 38px; font-size: 13px; padding: 18px 0; letter-spacing: .06em; }
+
+  /* ---- stat cards 900x260 ---- */
+  .stat { width: 900px; height: 260px; }
+  .stat .brand { position: absolute; left: 56px; top: 34px; font-size: 14px; }
+  .stat .row { position: absolute; left: 56px; top: 62px; display: flex; align-items: flex-start; gap: 34px; }
+  .stat .num { font-size: 168px; margin-top: -6px; }
+  .stat .txt { padding-top: 20px; max-width: 520px; }
+  .stat h2 { font-size: 29px; text-wrap: balance; }
+  .stat .d { font-size: 18px; margin-top: 12px; }
+  .stat .pill { height: 34px; padding: 0 16px; font-size: 14px; margin-top: 20px; }
+
+  /* ---- portrait 1080x1350 ---- */
+  #portrait { width: 1080px; height: 1350px; }
+  #portrait .hd { position: absolute; left: 88px; top: 96px; }
+  #portrait .brand { font-size: 22px; }
+  #portrait h1 { font-size: 92px; margin-top: 28px; }
+  #portrait h1 em { font-style: normal; color: var(--paper); }
+  #portrait .grid { position: absolute; left: 88px; right: 88px; top: 520px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px 64px; }
+  #portrait .s .rule { margin-bottom: 18px; }
+  #portrait .s .t-over { font-size: 17px; }
+  #portrait .s .t-tall { font-size: 150px; margin-top: 6px; }
+  #portrait .s .sub { font-size: 23px; margin-top: 8px; }
+  #portrait .cta { position: absolute; left: 88px; bottom: 96px; display: flex; align-items: center; gap: 28px; }
+  #portrait .pill { height: 64px; padding: 0 32px; font-size: 24px; }
+  #portrait .cta .sub { font-size: 22px; }
+</style>
+</head>
+<body>
+
+<!-- BANNER: marble pooled at the right edge, under the trading card -->
+<section class="card stage tint-lav" id="banner">
+  <div class="in">
+    <h1 class="t-display">Graft</h1>
+    <h2 class="t-head">Build <em>AI helpers</em> in Go.</h2>
+    <p class="d t-body sub">Works with <b>4</b> AI companies.<br>Needs <b>0</b> of their add-on kits.</p>
+  </div>
+  <div class="cta"><span class="pill pill--primary">Free and open source</span><span class="sub t-body">github.com/delavalom/graft</span></div>
+  <div class="tcard">
+    <div class="lbl t-over">AI companies</div>
+    <div class="num t-tall">4</div>
+    <div class="rule"></div>
+    <div class="names t-body">OpenAI · Anthropic<br>Google · Amazon</div>
+    <div class="spine"><span>GRAFT</span><span>GO</span></div>
+  </div>
+</section>
+
+<!-- STAT 1: lavender, ribbon -->
+<section class="card stage tint-lav stat" id="stat-companies">
+  <div class="brand t-over">Graft</div>
+  <div class="row">
+    <div class="num t-tall">4</div>
+    <div class="txt">
+      <h2 class="t-head">AI companies work with it.</h2>
+      <p class="d t-body sub">OpenAI, Anthropic, Google and Amazon.</p>
+      <span class="pill pill--primary">Get Graft for free</span>
+    </div>
+  </div>
+</section>
+
+<!-- STAT 2: salmon, glow -->
+<section class="card stage tint-salmon stat" id="stat-tests">
+  <div class="brand t-over">Graft</div>
+  <div class="row">
+    <div class="num t-tall">179</div>
+    <div class="txt">
+      <h2 class="t-head">tests pass with no AI account.</h2>
+      <p class="d t-body sub">They run on a laptop. No key, no bill.</p>
+      <span class="pill pill--primary">Get Graft for free</span>
+    </div>
+  </div>
+</section>
+
+<!-- STAT 3: lime, peek -->
+<section class="card stage tint-lime stat" id="stat-kits">
+  <div class="brand t-over">Graft</div>
+  <div class="row">
+    <div class="num t-tall">0</div>
+    <div class="txt">
+      <h2 class="t-head">add-on kits from AI companies.</h2>
+      <p class="d t-body sub">Graft talks to each AI by itself.</p>
+      <span class="pill pill--primary">Get Graft for free</span>
+    </div>
+  </div>
+</section>
+
+<!-- PORTRAIT: lavender, drops -->
+<section class="card stage tint-lav" id="portrait">
+  <div class="hd">
+    <div class="brand t-over">Graft · free and open source</div>
+    <h1 class="t-display">Build <em>AI helpers</em><br>in Go.</h1>
+  </div>
+  <div class="grid">
+    <div class="s"><div class="rule"></div><div class="t-over">AI companies</div><div class="t-tall">4</div><p class="sub t-body">OpenAI, Anthropic, Google and Amazon.</p></div>
+    <div class="s"><div class="rule"></div><div class="t-over">Add-on kits</div><div class="t-tall">0</div><p class="sub t-body">It needs none of theirs.</p></div>
+    <div class="s"><div class="rule"></div><div class="t-over">Tests</div><div class="t-tall">179</div><p class="sub t-body">All pass with no AI account.</p></div>
+    <div class="s"><div class="rule"></div><div class="t-over">Examples</div><div class="t-tall">14</div><p class="sub t-body">Ready to run today.</p></div>
+  </div>
+  <div class="cta"><span class="pill pill--primary">Get Graft for free</span><span class="sub t-body">github.com/delavalom/graft</span></div>
+</section>
+
+<script src="lava.js"></script>
+<script>
+  const q = new URLSearchParams(location.search).get("card");
+  if (q) { document.body.classList.add("solo"); document.getElementById(q).classList.add("on"); }
+  const $ = id => document.getElementById(id);
+  // One lava pattern per card; `avoid` keeps the lava out from behind text.
+  document.fonts.ready.then(() => {
+    LAVA.mount($("banner"), "marble", { seed: 3, focus: { x: 1.0, y: 0.95, r: 0.34 }, avoid: [".in", ".cta"] });
+    LAVA.mount($("stat-companies"), "ribbon", { seed: 7, avoid: [".brand", ".row"] });
+    LAVA.mount($("stat-tests"), "glow", { seed: 7, avoid: [".brand", ".row"] });
+    LAVA.mount($("stat-kits"), "peek", { seed: 7, avoid: [".brand", ".row"] });
+    LAVA.mount($("portrait"), "drops", { seed: 5, tone: "cool", avoid: [".hd", ".grid", ".cta"] });
+    document.body.dataset.ready = "1";
+  });
+</script>
+</body>
+</html>

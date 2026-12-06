@@ -1,3 +1,5 @@
+<p align="center"><img src="brand/banner.png" width="100%" alt="Graft: build AI helpers in Go. Works with 4 AI companies and needs none of their add-on kits."></p>
+
 # Graft
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/delavalom/graft.svg)](https://pkg.go.dev/github.com/delavalom/graft)
