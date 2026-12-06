@@ -1,2 +1,4 @@
 .env
 .DS_Store
+# Brand card renders (rebuild with: sh brand/render.sh)
+brand/out/

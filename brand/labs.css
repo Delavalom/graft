@@ -1,0 +1,99 @@
+/* Vendored from the Labs style kit (2026-12-06 style folder in our design research). Edit there, not here. */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap");
+
+:root {
+  /* Surfaces */
+  --ink-0: #1c1b1c;      /* page background (measured, 51-74% coverage) */
+  --ink-1: #232124;      /* raised card */
+  --ink-2: #2c2a30;      /* elevated / hover */
+  --ink-night: #28243e;  /* violet-night alt background */
+  --ink-olive: #1f211a;  /* olive-black background under lime screens */
+  --hair: rgba(250, 253, 253, 0.10);
+  --paper: #fafdfd;      /* white text, primary pill */
+
+  /* Section tints: ONE per screen, used for every line of type on it */
+  --lav: #a3a3f0;        /* lavender tint */
+  --lav-sub: #a8a8d2;
+  --salmon: #f0968e;     /* salmon tint */
+  --salmon-sub: #d8a8a8;
+  --lime: #cce48a;       /* lime tint */
+  --lime-sub: #c0d290;
+
+  /* Blob rings (outside -> core) */
+  --violet: #5a58b6;
+  --violet-deep: #3b326a;
+  --peri: #90afe1;
+  --ice: #c6f0f6;
+  --sage: #6e8359;
+  --moss: #5e8239;
+  --amber: #f6cc7b;
+  --ember: #eea055;      /* warm core */
+  --brand: #ff6a1a;
+
+  /* Spectrum rings */
+  --sp-red: #b44248;
+  --sp-rose: #e0928a;
+  --sp-green: #479b6d;
+  --sp-blue: #79caf8;
+  --sp-pale: #e7f0ef;
+
+  /* Holographic spine */
+  --holo: linear-gradient(180deg, #f6cc7b 0%, #c9c7ef 38%, #b9d3f2 62%, #a9d18e 100%);
+
+  /* Type */
+  --font: "Archivo", system-ui, sans-serif;
+  --wide: 125;     /* headlines */
+  --normal: 100;   /* body */
+  --tall: 62;      /* trading-card numbers & names */
+
+  /* Shape */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-pill: 999px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ---------- type roles ---------- */
+.t-display { font-family: var(--font); font-stretch: 125%; font-weight: 800; letter-spacing: -0.01em; line-height: 0.98; }
+.t-head    { font-family: var(--font); font-stretch: 125%; font-weight: 800; letter-spacing: -0.005em; line-height: 1.05; }
+.t-body    { font-family: var(--font); font-stretch: 100%; font-weight: 400; line-height: 1.35; }
+.t-body b  { font-weight: 700; color: var(--paper); }       /* numbers and key words: white bold inside a tinted sentence */
+.t-over    { font-family: var(--font); font-stretch: 100%; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+.t-tall    { font-family: var(--font); font-stretch: 62%; font-weight: 600; letter-spacing: -0.01em; line-height: 0.92; color: var(--paper); }
+
+.tint-lav    { color: var(--lav); }    .tint-lav    .sub { color: var(--lav-sub); }
+.tint-salmon { color: var(--salmon); } .tint-salmon .sub { color: var(--salmon-sub); }
+.tint-lime   { color: var(--lime); } .stage.tint-lime { background: var(--ink-olive); }   .tint-lime   .sub { color: var(--lime-sub); }
+
+/* ---------- surfaces ---------- */
+.stage { position: relative; overflow: hidden; background: var(--ink-0); isolation: isolate; }
+.stage > canvas.lava { position: absolute; inset: 0; z-index: -1; pointer-events: none; }   /* lava/lava.js paints bg + lava + grain */
+.grain { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: .16; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+
+/* ---------- components ---------- */
+.pill { display: inline-flex; align-items: center; justify-content: center; gap: .4em; border-radius: var(--r-pill);
+  font-family: var(--font); font-stretch: 100%; font-weight: 700; white-space: nowrap; }
+.pill--primary { background: var(--paper); color: #121112; }                     /* the one action per screen */
+.pill--ghost   { background: rgba(250,253,253,.08); color: var(--paper); box-shadow: inset 0 0 0 1px var(--hair); }
+.pill--disabled{ background: rgba(250,253,253,.22); color: rgba(18,17,18,.55); }  /* done / unavailable */
+.round { display: grid; place-items: center; border-radius: 50%; background: rgba(28,27,28,.72); color: var(--paper); }
+
+/* Numbered list: small regular index, wide-bold title, regular sub — all one tint */
+.rank { display: grid; grid-template-columns: auto 1fr; column-gap: .9em; align-items: baseline; }
+.rank .n { font-family: var(--font); font-stretch: 100%; font-weight: 400; }
+.rank .ti { font-family: var(--font); font-stretch: 125%; font-weight: 800; }
+.rank .su { grid-column: 2; font-family: var(--font); font-weight: 400; }
+
+/* Trading card: black body with gold-dust speckle + holographic spine */
+.tcard { position: relative; background: #121112; border-radius: var(--r-lg); overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(250,253,253,.06), 0 18px 40px rgba(0,0,0,.45); }
+.tcard::before { content: ""; position: absolute; inset: 0; opacity: .55; pointer-events: none;
+  background-image: radial-gradient(rgba(246,204,123,.55) .6px, transparent .9px), radial-gradient(rgba(250,253,253,.35) .5px, transparent .8px);
+  background-size: 13px 13px, 19px 19px; background-position: 0 0, 7px 9px;
+  -webkit-mask-image: linear-gradient(200deg, #000 0%, transparent 70%); mask-image: linear-gradient(200deg, #000 0%, transparent 70%); }
+.spine { position: absolute; top: 0; bottom: 0; background: var(--holo); color: #121112; display: flex; flex-direction: row;
+  align-items: center; justify-content: space-between; writing-mode: vertical-rl; font-family: var(--font); font-weight: 800; }
+.rule { height: 1px; background: rgba(250,253,253,.28); }
